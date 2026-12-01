@@ -504,6 +504,14 @@ footer strong{color:#e8f6ec}
   .shelf{width:100%;min-width:0}
 }
 </style>
+<style>
+/* Shelf images preserve their full composition; portrait artwork gets a taller frame. */
+.shelf-media.image-slot{padding:0;background:#08251b}
+.shelf-media.image-slot img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.shelf-media[data-image-slot="articles-essays"],.shelf-media[data-image-slot="book"],.shelf-media[data-image-slot="psychology-and-mental-models"],.shelf-media[data-image-slot="investing-and-financial-literacy"]{aspect-ratio:3/2;background:#08251b}
+.shelf-media[data-image-slot="articles-essays"] img,.shelf-media[data-image-slot="book"] img,.shelf-media[data-image-slot="psychology-and-mental-models"] img,.shelf-media[data-image-slot="investing-and-financial-literacy"] img,.shelf-media[data-image-slot="yes-programmes-opportunities"] img{object-fit:contain}
+.shelf-media[data-image-slot="yes-programmes-opportunities"]{background:#064524}
+</style>
 </head>
 
 <body>
@@ -543,7 +551,7 @@ footer strong{color:#e8f6ec}
 
     <article class="shelf" data-shelf="Book" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false">
       <!-- Add an available image path with data-image when one is provided. -->
-      <div class="shelf-media image-slot" data-image-slot="book" aria-label="Image slot for Book"><span>Wild Trust image slot</span></div>
+      <div class="shelf-media image-slot" data-image-slot="book"><img src="Wild_Trust_YES_Library_Images/books.png" alt="Books, flowers, and an open book in a calm green reading nook" loading="lazy"></div>
       <div class="shelf-icon">▤</div>
       <h3>Books</h3>
       <p>Books and reading material to expand your knowledge and perspective.</p>
@@ -551,20 +559,20 @@ footer strong{color:#e8f6ec}
 
     <article class="shelf" data-shelf="Articles & Essays" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false">
       <!-- Add an available image path with data-image when one is provided. -->
-      <div class="shelf-media image-slot" data-image-slot="articles-essays" aria-label="Image slot for Articles & Essays"><span>Wild Trust image slot</span></div>
+      <div class="shelf-media image-slot" data-image-slot="articles-essays"><img src="Wild_Trust_YES_Library_Images/articles-and-essays.png" alt="A tablet resting beside tea, a journal, and flowers" loading="lazy"></div>
       <div class="shelf-icon">✎</div>
       <h3>Articles &amp; Essays</h3>
       <p>Ideas, research, essays and thoughtful perspectives from around the world.</p>
     </article>
         <article class="shelf" data-shelf="YES Programmes & Opportunities" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false">
-      <div class="shelf-media image-slot" data-image-slot="yes-programmes-opportunities" aria-label="Image slot for YES Programmes & Opportunities"><span>Wild Trust image slot</span></div>
+      <div class="shelf-media image-slot" data-image-slot="yes-programmes-opportunities"><img src="Wild_Trust_YES_Library_Images/yes-programmes.png" alt="Wild Trust and Nedbank programme banner" loading="lazy"></div>
       <div class="shelf-icon">◎</div>
       <h3>YES Programmes &amp; Opportunities</h3>
       <p>Wild Trust YES programmes and opportunities.</p>
     </article>
     <article class="shelf" data-shelf="Exercise & Diet" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false">
       <!-- Add an available image path with data-image when one is provided. -->
-      <div class="shelf-media image-slot" data-image-slot="exercise-diet" aria-label="Image slot for Exercise & Diet"><span>Wild Trust image slot</span></div>
+      <div class="shelf-media image-slot" data-image-slot="exercise-diet"><img src="Wild_Trust_YES_Library_Images/exercise-and-diet.png" alt="Running shoes, water bottle, and a balanced meal outdoors" loading="lazy"></div>
       <div class="shelf-icon">✦</div>
       <h3>Exercise &amp; Diet</h3>
       <p>Physical health, movement, nutrition and the foundations of well-being.</p>
@@ -572,7 +580,7 @@ footer strong{color:#e8f6ec}
 
     <article class="shelf" data-shelf="Psychology and Mental Models" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false">
       <!-- Add an available image path with data-image when one is provided. -->
-      <div class="shelf-media image-slot" data-image-slot="psychology-and-mental-models" aria-label="Image slot for Psychology and Mental Models"><span>Wild Trust image slot</span></div>
+      <div class="shelf-media image-slot" data-image-slot="psychology-and-mental-models"><img src="Wild_Trust_YES_Library_Images/psychology-mental-models.png" alt="An illustration of a person balancing the heart and brain" loading="lazy"></div>
       <div class="shelf-icon">◎</div>
       <h3>Psychology &amp; Mental Models</h3>
       <p>Understand the mind, human behaviour and better ways of thinking.</p>
@@ -580,7 +588,7 @@ footer strong{color:#e8f6ec}
 
     <article class="shelf" data-shelf="Investing and Financial Literacy" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false">
       <!-- Add an available image path with data-image when one is provided. -->
-      <div class="shelf-media image-slot" data-image-slot="investing-and-financial-literacy" aria-label="Image slot for Investing and Financial Literacy"><span>Wild Trust image slot</span></div>
+      <div class="shelf-media image-slot" data-image-slot="investing-and-financial-literacy"><img src="Wild_Trust_YES_Library_Images/financial-literacy.png" alt="Green financial literacy illustration with a rising chart and money symbols" loading="lazy"></div>
       <div class="shelf-icon">↗</div>
       <h3>Investing &amp; Financial Literacy</h3>
       <p>Financial knowledge, investing principles and responsible money decisions.</p>
