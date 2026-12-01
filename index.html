@@ -505,19 +505,16 @@ footer strong{color:#e8f6ec}
 }
 </style>
 <style>
-/* Shelf images preserve their full composition; portrait artwork gets a taller frame. */
+/* Keep shelf frames at their original size. */
 .shelf-media.image-slot{padding:0;background:#08251b}
 .shelf-media.image-slot img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
-.shelf-media[data-image-slot="articles-essays"],.shelf-media[data-image-slot="book"],.shelf-media[data-image-slot="psychology-and-mental-models"],.shelf-media[data-image-slot="investing-and-financial-literacy"]{aspect-ratio:3/2;background:#08251b}
-.shelf-media[data-image-slot="articles-essays"] img,.shelf-media[data-image-slot="book"] img,.shelf-media[data-image-slot="psychology-and-mental-models"] img,.shelf-media[data-image-slot="investing-and-financial-literacy"] img,.shelf-media[data-image-slot="yes-programmes-opportunities"] img{object-fit:contain}
 .shelf-media[data-image-slot="yes-programmes-opportunities"]{background:#064524}
 </style>
 <style>
-/* Portrait and square shelf art stays whole; a soft blurred copy fills the frame behind it. */
-.shelf-media.blur-fill{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#08251b}
-.shelf-media.blur-fill::before{content:"";position:absolute;inset:-18px;z-index:0;background-image:var(--shelf-blur-image);background-position:center;background-size:cover;filter:blur(18px) brightness(.48) saturate(.82);transform:scale(1.08)}
-.shelf-media.blur-fill img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain!important;object-position:center}
-@media(max-width:600px){.shelf-media.blur-fill{height:clamp(250px,72vw,360px);aspect-ratio:auto}}
+/* Keep original frame dimensions; show full art over blurred side fill. */
+.shelf-media.blur-fill{position:relative;isolation:isolate;overflow:hidden;background:#08251b}
+.shelf-media.blur-fill::before{content:"";position:absolute;inset:-18px;z-index:-1;background-image:var(--shelf-blur-image);background-position:center;background-size:cover;filter:blur(18px);opacity:.72}
+.shelf-media.blur-fill img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain!important;object-position:center;background:transparent}
 </style>
 </head>
 
@@ -642,42 +639,18 @@ function fitFullShelfImages(){
   document.querySelectorAll(".shelf-media.blur-fill").forEach(media => {
     const image = media.querySelector("img:not(.shelf-blur-backdrop)");
     if (!image) return;
-    const frameHeight = window.innerWidth <= 600 ? 330 : Math.max(360, Math.min(window.innerWidth * .27, 420));
     media.style.setProperty("position", "relative", "important");
     media.style.setProperty("isolation", "isolate", "important");
     media.style.setProperty("overflow", "hidden", "important");
-    media.style.setProperty("height", frameHeight + "px", "important");
-    media.style.setProperty("aspect-ratio", "auto", "important");
     media.style.setProperty("background", "#08251b", "important");
     if (!media.querySelector(".shelf-blur-backdrop")) {
-      const backdrop = image.cloneNode();
-      backdrop.className = "shelf-blur-backdrop";
-      backdrop.alt = ""; backdrop.setAttribute("aria-hidden", "true"); backdrop.removeAttribute("loading");
-      backdrop.style.setProperty("position", "absolute", "important");
-      backdrop.style.setProperty("inset", "-18px", "important");
-      backdrop.style.setProperty("width", "calc(100% + 36px)", "important");
-      backdrop.style.setProperty("height", "calc(100% + 36px)", "important");
-      backdrop.style.setProperty("max-width", "none", "important");
-      backdrop.style.setProperty("object-fit", "cover", "important");
-      backdrop.style.setProperty("filter", "blur(18px) brightness(.48) saturate(.82)", "important");
-      backdrop.style.setProperty("transform", "scale(1.08)", "important");
-      backdrop.style.setProperty("z-index", "0", "important");
-      backdrop.style.setProperty("pointer-events", "none", "important");
-      media.insertBefore(backdrop, image);
+      const backdrop = image.cloneNode(); backdrop.className="shelf-blur-backdrop"; backdrop.alt=""; backdrop.setAttribute("aria-hidden","true");
+      Object.assign(backdrop.style,{position:"absolute",inset:"-18px",width:"calc(100% + 36px)",height:"calc(100% + 36px)",maxWidth:"none",objectFit:"cover",filter:"blur(18px)",opacity:".72",zIndex:"-1",pointerEvents:"none"}); media.insertBefore(backdrop,image);
     }
-    image.style.setProperty("position", "relative", "important");
-    image.style.setProperty("z-index", "1", "important");
-    image.style.setProperty("display", "block", "important");
-    image.style.setProperty("width", "100%", "important");
-    image.style.setProperty("height", "100%", "important");
-    image.style.setProperty("max-width", "100%", "important");
-    image.style.setProperty("object-fit", "contain", "important");
-    image.style.setProperty("object-position", "center", "important");
-    image.style.setProperty("background", "transparent", "important");
+    image.style.setProperty("position","relative","important"); image.style.setProperty("z-index","1","important"); image.style.setProperty("display","block","important"); image.style.setProperty("width","100%","important"); image.style.setProperty("height","100%","important"); image.style.setProperty("max-width","100%","important"); image.style.setProperty("object-fit","contain","important"); image.style.setProperty("object-position","center","important"); image.style.setProperty("background","transparent","important");
   });
 }
 fitFullShelfImages();
-window.addEventListener("resize", fitFullShelfImages, {passive:true});
 const shelfCards = document.querySelectorAll(".shelf");
 const searchInput = document.getElementById("librarySearch");
 const resourcePanel = document.getElementById("resourcePanel");
